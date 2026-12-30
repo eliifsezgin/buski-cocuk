@@ -1,5 +1,7 @@
 # Su Kâşifleri
 
+> Bu proje staj kapsamında geliştirilmiştir. İçindeki tüm veriler örnektir, gerçek kayıt içermez.
+
 Çocuklara suyun yolculuğunu ve su tasarrufunu oyun, hikâye ve etkinliklerle anlatan web sitesi. PHP ve MySQL/MariaDB ile yazıldı.
 
 ## Bölümler
