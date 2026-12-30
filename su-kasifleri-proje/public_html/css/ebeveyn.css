@@ -1,0 +1,70 @@
+/* Ebeveyn ve öğretmen: sakin sera */
+.yer-sakin main { background: #EAF3EE; } .parent-wrap { max-width: 1140px; margin: 0 auto; padding: 30px 24px 100px; }
+.parent-section { padding: 34px 0; } .parent-section h2 { margin-bottom: 14px; font-size: clamp(1.8rem, 3.4vw, 2.6rem); } .parent-section > p { max-width: 46em; margin-bottom: 20px; }
+.tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 26px 40px; margin: 22px 0 0; padding: 0; list-style: none; } .tip-grid li { display: flex; gap: 18px; } .ikon { flex: none; width: 60px; height: 60px; } .tip-grid h3 { font-size: 1.3rem; }
+.curriculum-table-wrap { overflow-x: auto; background: var(--doku), var(--kagit); border: 4px solid var(--laci); border-radius: 22px; } .curriculum-table { width: 100%; min-width: 680px; border-collapse: collapse; text-align: left; } .curriculum-table th { padding: 14px 20px; background: var(--laci); color: var(--kagit); font-family: var(--font-baslik); } .curriculum-table td { padding: 13px 20px; border-bottom: 2px solid #E6DCC9; } .curriculum-table td:first-child { font-family: var(--font-baslik); font-weight: 700; } .curriculum-table tr:last-child td { border: 0; }
+.pack-card { display: flex; align-items: center; justify-content: space-between; gap: 40px; margin: 20px 0; padding: 36px 40px; border-radius: var(--radius-lg); background: var(--doku), #9ED7E6; } .pack-card p { max-width: 38em; } .pack-card .btn { flex: none; }
+.printable-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 34px 26px; } .printable-card { display: grid; justify-items: center; gap: 10px; } .printable-card__preview { display: grid; place-items: center; width: 100%; height: 230px; padding: 16px; background: #fff; box-shadow: 0 8px 14px -8px rgba(11, 29, 77, .5); } .printable-card__preview svg, .printable-card__preview img { height: 198px; width: 100%; object-fit: contain; }
+.parent-section__note { margin-top: 26px; } .parent-section a { font-weight: 800; text-decoration: underline; text-underline-offset: 4px; } .gizlilik { max-width: 48em; display: grid; gap: 14px; }
+@media (max-width: 760px) { .pack-card { flex-direction: column; align-items: flex-start; gap: 20px; padding: 28px 24px; } }
+
+/* --- Çok sayfalı yazdırma alanı --- */
+.print-target { display: none; }
+
+@media print {
+  html, body, main, .yer-sakin main { background: #fff !important; }
+  .no-print { display: none !important; }
+
+  body.is-printing-pack .print-target {
+    display: block !important;
+  }
+
+  .print-page {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 90vh;
+    padding: 30px;
+    text-align: center;
+  }
+  .print-page:last-child { page-break-after: auto; }
+
+  .print-page__title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: #0B1D4D;
+    margin-bottom: 10px;
+  }
+  .print-page__subtitle {
+    font-size: 1.04rem;
+    color: #0B1D4D;
+    margin-bottom: 24px;
+  }
+  .print-page svg { width: 100%; max-width: 480px; height: auto; }
+  .print-page img { width: 100%; max-width: 640px; height: auto; }
+
+  .print-cover {
+    justify-content: center;
+  }
+  .print-cover__icon { font-size: 4rem; margin-bottom: 14px; }
+  .print-cover__note { font-size: 0.94rem; color: #0B1D4D; margin-top: 30px; max-width: 420px; }
+
+  .print-ws-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 34px);
+    grid-template-rows: repeat(10, 34px);
+    gap: 3px;
+    margin-bottom: 20px;
+  }
+  .print-ws-cell {
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid #ccc; font-family: var(--font-display); font-size: 0.99rem;
+  }
+  .print-ws-words {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    font-family: var(--font-display); font-size: 0.99rem; color: #0B1D4D;
+  }
+  .print-ws-words span { border: 1px solid #999; border-radius: 999px; padding: 4px 12px; }
+}

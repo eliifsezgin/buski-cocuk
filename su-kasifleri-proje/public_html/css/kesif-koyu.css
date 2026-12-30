@@ -1,0 +1,32 @@
+/* 02 Keşif Koyu: çayır yeşili ve göl turkuazı */
+.koy-baslik { left: auto; right: calc(50% - var(--dw) * .478); top: auto; bottom: 5%; z-index: 7; }
+.gezgin { position: absolute; z-index: 9; width: 9%; left: 0; top: 0; translate: -50% -50%; pointer-events: none; }
+.sahne .yagmur { position: absolute; z-index: 5; width: .32%; height: 3.4%; border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%; background: #2A9FD6; pointer-events: none; }
+.yer-koy main { background: linear-gradient(#DDF0D2, #E6F4E0); }
+.iz__ic { display: grid; grid-template-columns: 1fr 1.15fr; gap: 30px 70px; align-items: center; }
+.iz .bolum__alt { margin-bottom: 26px; }
+.iz__adimlar { margin: 0; padding: 0; list-style: none; counter-reset: a; }
+.iz__adimlar li { position: relative; padding: 14px 18px 14px 84px; counter-increment: a; font-size: 1.12rem; line-height: 1.45; border-radius: var(--radius-lg); transition: background .3s; }
+.iz__adimlar li + li { margin-top: 6px; }
+.iz__adimlar li::before { content: counter(a); position: absolute; left: 16px; top: 12px; display: grid; place-items: center; width: 50px; height: 58px; padding-top: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 28'%3E%3Cpath d='M11 2C15 9 20 13 20 18.5A9 8.500 0 0 1 2 18.500C2 13 7 9 11 2Z' fill='%231FB4DC' stroke='%230B1D4D' stroke-width='1.800'/%3E%3C/svg%3E") center / contain no-repeat; font-family: var(--font-baslik); font-weight: 700; font-size: 1.35rem; }
+.iz__adimlar b { display: block; font-family: var(--font-baslik); font-size: 1.36rem; }
+.iz__adimlar li.simdi { background: var(--kagit); }
+.gorevler { background: var(--doku), #BFE3EA; }
+.gorev-liste { display: grid; gap: 14px; }
+.gorev { display: flex; align-items: center; gap: 18px; padding: 16px 22px; border-radius: var(--radius-md); background: var(--doku), var(--kagit); font-size: 1.16rem; }
+.gorev img { width: 74px; height: 74px; object-fit: contain; flex: none; }
+.gorev p { flex: 1; line-height: 1.4; } .gorev p b { display: block; font-family: var(--font-baslik); font-size: 1.28rem; }
+.gorev .btn { flex: none; }
+.gorev.tamam { background: var(--doku), #DDF0C6; } .gorev.tamam .btn { background: #A9DB8D; opacity: 1; }
+.pano .gorev { background: var(--krem); padding: 14px 16px; }
+@media (max-width: 600px) { .gorev { flex-wrap: wrap; } .gorev p { flex: 1 1 60%; } .gorev .btn { width: 100%; } }
+.kaynak-izgara { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px 46px; }
+.kaynak:nth-child(4n+2) { margin-top: 70px; } .kaynak:nth-child(4n+3) { margin-top: -20px; }
+.kaynak .kesit { width: 100%; aspect-ratio: 16 / 10; margin-bottom: 16px; }
+.kaynak h3 { font-size: 1.65rem; margin-bottom: 6px; } .kaynak p { max-width: 32em; }
+.kaynaklar__son { margin-top: 46px; font-size: 1.18rem; } .kaynaklar__son a { font-weight: 800; text-decoration: underline; text-decoration-color: var(--mercan); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.pano--orta { width: min(860px, calc(100vw - 28px)); }
+.nesne { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: center; }
+.nesne .kesit { width: 100%; aspect-ratio: 1 / .95; }
+.nesne p { font-size: 1.18rem; } .nesne__soru { margin: 14px 0 20px; font-family: var(--font-baslik); font-weight: 700; color: var(--turkuaz-koyu); }
+@media (max-width: 760px) { .iz__ic, .kaynak-izgara, .nesne { grid-template-columns: 1fr; } .kaynak:nth-child(n) { margin-top: 0; } .nesne .kesit { aspect-ratio: 16 / 9; } }

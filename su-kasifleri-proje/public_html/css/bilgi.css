@@ -1,0 +1,58 @@
+/* 05 Doğa Laboratuvarı: sera ışığı, yaprak yeşili */
+@media (min-aspect-ratio: 1/1) and (min-width: 761px) { .lab-baslik { max-width: calc(var(--dw) * .4); } }
+.pano--orta { width: min(860px, calc(100vw - 28px)); }
+.yer-lab main { background: linear-gradient(#E3F0D3, #F0F5DD 40%, #D9ECCB); }
+.yeni-bilgi__ic { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: end; }
+.yeni-bilgi .kar { width: min(100%, 470px); margin: 0 auto; }
+.biliyor h2 { font-size: 1.6rem; color: var(--yesil-koyu); }
+.biliyor p { min-height: 5.2em; margin: 12px 0 18px; font-family: var(--font-baslik); font-weight: 600; font-size: clamp(1.35rem, 2.3vw, 1.85rem); line-height: 1.3; }
+.surec { background: var(--doku), #CBE5C3; }
+.surec .cycle-diagram { background: var(--doku), var(--kagit); }
+.surec .cycle-diagram + .cycle-diagram { margin-top: 30px; }
+
+/* Mikroskop */
+.mikro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 34px; align-items: center; }
+.mikro__mercek { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; margin: 0 auto; border: 16px solid var(--laci); border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 40% 35%, #F4FCEB, #CDEBD6 55%, #8FC9C4); }
+.canli { position: absolute; width: 29%; padding: 0; border: 0; background: none; translate: -50% -50%; cursor: pointer; filter: blur(var(--bulanik, 9px)); border-radius: 40%; }
+.canli svg { overflow: visible; }
+.canli.bulundu::after { content: "✓"; position: absolute; right: 4%; top: -6%; font-weight: 800; font-size: 1.5rem; color: var(--yesil-koyu); }
+html:not(.az-hareket) .canli g { animation: canli 5s ease-in-out infinite alternate; transform-origin: center; }
+html:not(.az-hareket) .canli:nth-child(2n) g { animation-duration: 6.4s; animation-direction: alternate-reverse; }
+html:not(.az-hareket) .kalp { animation: kalp .7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes canli { from { transform: translate(-9px, 5px) rotate(-8deg); } to { transform: translate(9px, -6px) rotate(9deg); } }
+@keyframes kalp { to { transform: scale(1.35); } }
+.mikro__yan label { font-weight: 800; } .mikro__yan input { width: 100%; height: 44px; accent-color: var(--mercan); }
+.mikro__yan h3 { margin: 14px 0 6px; font-size: 1.7rem; } .mikro__yan p { min-height: 6.4em; } .mikro__yan .mikro__sayi { min-height: 0; margin-top: 10px; font-weight: 800; color: var(--yesil-koyu); }
+
+/* Büyüteç */
+.lup { position: relative; overflow: hidden; border-radius: var(--radius-md); cursor: none; touch-action: none; }
+.lup > img { width: 100%; height: auto; }
+.lup__mercek { position: absolute; left: 0; top: 0; width: 200px; height: 200px; margin: -100px; border: 12px solid #0F6E70; border-radius: 50%; overflow: hidden; box-shadow: 0 8px 20px rgba(7, 19, 52, .45), inset 0 0 0 3px #fff; pointer-events: none; }
+.lup__ic { position: absolute; left: 0; top: 0; background: url("../assets/mekan/kesif-koyu.webp") 0 0 / 100% 100%; }
+.lup__ic img { position: absolute; max-width: none; translate: -50% -50%; } .lup__ic img.bulundu { filter: drop-shadow(0 0 8px #FFC61A) drop-shadow(0 0 4px #FFC61A); }
+.lup__durum { margin-top: 14px; font-family: var(--font-baslik); font-weight: 700; font-size: 1.25rem; }
+@media (max-width: 600px) { .lup__mercek { width: 130px; height: 130px; margin: -65px; border-width: 8px; } .lup > img { height: 56vw; object-fit: cover; } }
+
+/* Deneyler */
+.deneyler { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.deney { background: var(--krem); border-radius: var(--radius-md); }
+.deney summary { display: flex; align-items: center; gap: 16px; padding: 14px 18px; font-family: var(--font-baslik); font-weight: 700; font-size: 1.3rem; line-height: 1.2; cursor: pointer; list-style: none; }
+.deney summary::-webkit-details-marker { display: none; } .deney summary svg { width: 92px; flex: none; }
+.deney__ic { padding: 0 22px 20px; } .deney ol { margin: 10px 0; padding-left: 1.3em; } .deney li { margin: 6px 0; } .deney__neden { padding-top: 12px; border-top: 3px dotted #C8B58F; }
+
+/* Saksı */
+.saksi { display: grid; grid-template-columns: 1fr 1.2fr; gap: 34px; align-items: center; }
+.saksi__sahne { border-radius: var(--radius-lg); background: linear-gradient(#CFEDEF, #EAF5D4); padding: 10px 20px 0; } #saksi-cizim { width: 100%; max-height: 380px; }
+#saksi-metin { min-height: 4.8em; font-family: var(--font-baslik); font-weight: 600; font-size: 1.25rem; line-height: 1.35; } .saksi__dugme { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 20px; } .saksi__bilgi { margin: 0; padding-left: 1.2em; } .saksi__bilgi li { margin: 6px 0; }
+#bitki-govde g { transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); } #toprak { transition: fill .5s; }
+
+/* Araştırma defteri */
+.pano--defter .pano__kagit { background: linear-gradient(90deg, transparent 0 38px, rgba(255, 106, 94, .5) 38px 41px, transparent 41px), repeating-linear-gradient(transparent 0 33px, rgba(31, 180, 220, .2) 33px 35px), var(--kagit); padding-left: 64px; }
+.forest-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px 24px; align-items: start; }
+.category-card { background: var(--krem); border-radius: var(--radius-md); overflow: hidden; }
+.category-card__header { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 18px; border: 0; background: none; font-family: var(--font-baslik); font-weight: 700; font-size: 1.25rem; text-align: left; cursor: pointer; }
+.category-card__icon-wrap { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border: 3px solid var(--laci); border-radius: 50% 46% 52% 48%; font-size: 1.5rem; }
+.category-card__title { flex: 1; } .category-card__chevron { transition: rotate .25s; } .category-card__header[aria-expanded="true"] .category-card__chevron { rotate: 180deg; }
+.category-card__body { display: none; padding: 0 18px 16px; } .category-card__body.is-open { display: grid; gap: 12px; }
+.fact-item { display: flex; gap: 12px; line-height: 1.45; } .fact-item__icon { font-size: 1.4rem; }
+@media (max-width: 760px) { .yeni-bilgi__ic, .mikro, .deneyler, .saksi { grid-template-columns: 1fr; } .mikro__yan p { min-height: 0; } .pano--defter .pano__kagit { padding-left: 52px; } .saksi__sahne svg { max-height: 230px !important; } }

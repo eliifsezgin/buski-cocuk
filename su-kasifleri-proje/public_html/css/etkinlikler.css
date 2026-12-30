@@ -1,0 +1,10 @@
+.yer-sahil main { background: #FFEFCB; }
+.events-wrap { max-width: 1228px; margin: 0 auto; padding: 44px 24px 120px; }
+.event-timeline { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 40px 34px; }
+.event-card { position: relative; display: flex; gap: 24px; align-items: flex-start; padding: 28px 26px; background: var(--doku), var(--kagit); } .event-card[hidden], .event-empty[hidden] { display: none; }
+.event-card:nth-child(odd) { rotate: -.7deg; } .event-card:nth-child(even) { rotate: .6deg; } .event-card::before { content: ""; position: absolute; left: 50%; top: -14px; width: 96px; height: 28px; translate: -50% 0; rotate: -3deg; background: rgba(31, 180, 220, .75); }
+.event-card__date { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; width: 104px; height: 112px; border: 4px solid var(--laci); border-radius: 50% 47% 52% 48% / 48% 52% 47% 51%; background: var(--sari); font-family: var(--font-baslik); font-weight: 700; } .event-card__day { font-size: 2.7rem; line-height: 1; } .event-card__month { font-size: 1.1rem; }
+.event-card[data-status="past"] .event-card__date { background: #E9D8C8; }
+.event-card__body { flex: 1; } .event-card__tag { display: inline-block; margin-bottom: 8px; padding: 3px 14px; border-radius: var(--egri); font-weight: 800; font-size: .98rem; } .event-card__title { margin-bottom: 6px; font-size: 1.5rem; }
+.event-empty { padding: 30px 0; font-family: var(--font-baslik); font-weight: 700; font-size: 1.4rem; }
+@media (max-width: 560px) { .event-card { gap: 14px; padding: 24px 16px; } .event-card__date { width: 78px; height: 84px; } .event-card__day { font-size: 2rem; } }

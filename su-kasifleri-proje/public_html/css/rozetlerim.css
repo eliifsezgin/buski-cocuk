@@ -1,0 +1,14 @@
+.yer-oda main { background: #F6E3D3; }
+.badges-wrap { max-width: 1228px; margin: 0 auto; padding: 40px 24px 120px; }
+.level-card h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); } .level-card p { font-weight: 700; font-size: 1.14rem; }
+.yol { height: 28px; margin: 16px 0 12px; border: 3px solid var(--laci); border-radius: 99px; overflow: hidden; background: #fff; } .yol span { display: block; width: 0; height: 100%; background: var(--turkuaz); border-right: 3px solid var(--laci); transition: width .9s; }
+.progress-charts { display: grid; grid-template-columns: 1fr 1.5fr; gap: 26px; margin: 26px 0 60px; } .progress-charts h2 { margin-bottom: 16px; font-size: 1.6rem; }
+.donut-chart { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; } .donut-chart__count { font-family: var(--font-baslik); font-weight: 700; font-size: 2.6rem; } .donut-chart__total { font-weight: 700; } .donut-chart__hint { max-width: 220px; }
+.bar-chart { display: grid; gap: 14px; } .bar-row { display: grid; grid-template-columns: 170px 1fr 84px; align-items: center; gap: 12px; font-weight: 700; } .bar-row__track { height: 24px; border: 3px solid var(--laci); border-radius: 99px; overflow: hidden; background: #fff; } .bar-row__fill { display: block; height: 100%; background: var(--sari); }
+.badges-section-title { margin-bottom: 22px; font-size: clamp(2rem, 4vw, 3rem); }
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px 30px; }
+.badge-card { display: flex; align-items: center; gap: 18px; padding: 14px 0; border-bottom: 3px dashed rgba(11, 29, 77, .22); } .badge-card h3 { font-size: 1.3rem; }
+.badge-card.is-locked .madalya { background: #E9D8C8; border-style: dashed; } .badge-card.is-locked .madalya { color: transparent; text-shadow: 0 0 0 rgba(11, 29, 77, .28); } .badge-card.is-locked .madalya img { filter: brightness(0); opacity: .2; }
+.badges-alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 44px; } .reset-btn { min-height: 48px; padding: 4px 8px; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (max-width: 760px) { .progress-charts { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 1fr auto; } .bar-row__track { grid-column: 1 / -1; order: 3; } }
+@media (min-width: 701px) { .kapak #kasifim { margin-right: 21%; } }

@@ -1,0 +1,156 @@
+/* ============================================
+   BULMACA KÖŞESİ — özel stiller
+   ============================================ */
+
+.puzzle-wrap {
+  max-width: 1228px;
+  margin: 0 auto;
+  padding: clamp(24px, 3.4vw, 44px) 24px 96px;
+  position: relative;
+  z-index: 3;
+}
+
+.puzzle-panel__card {
+  background: var(--doku), var(--kagit);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 3vw, 36px);
+}
+
+.puzzle-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.puzzle-panel__title { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.puzzle-panel__desc { font-size: 0.99rem; color: var(--ink-soft); max-width: 480px; }
+.puzzle-panel__actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+/* --------- KELİME BULMACA --------- */
+.wordsearch-layout {
+  display: grid;
+  grid-template-columns: auto 240px;
+  gap: 24px 56px;
+  align-items: start;
+  justify-content: center;
+}
+@media (max-width: 720px) {
+  .wordsearch-layout { grid-template-columns: 1fr; justify-items: center; }
+}
+
+.wordsearch-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(26px, 48px));
+  grid-template-rows: repeat(10, minmax(26px, 48px));
+  gap: 3px;
+  user-select: none;
+  touch-action: none;
+}
+
+.ws-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.ws-cell.is-selecting { background: var(--sky-bottom); }
+.ws-cell.is-found { background: var(--leaf-green); color: var(--white); }
+
+.wordsearch-words__title { font-family: var(--font-display); font-size: 1rem; color: var(--ink); margin-bottom: 10px; }
+.wordsearch-words__list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.wordsearch-words__list li {
+  font-family: var(--font-display);
+  font-size: 0.99rem;
+  color: var(--ink-soft);
+  padding: 6px 10px;
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  transition: background 0.2s, color 0.2s, text-decoration 0.2s;
+}
+.wordsearch-words__list li.is-found {
+  background: var(--leaf-green);
+  color: var(--white);
+  text-decoration: line-through;
+}
+.wordsearch-progress { font-family: var(--font-display); font-size: 0.94rem; color: var(--ocean-deep); }
+
+/* --------- LABİRENT --------- */
+.maze-stage {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+.maze-stage svg { width: min(100%, 720px); height: auto; }
+
+/* --------- BOYALI-SAYI --------- */
+.numcolor-layout {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .numcolor-layout { grid-template-columns: 1fr; }
+}
+.numcolor-stage {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 4px solid var(--zone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.numcolor-stage svg { width: 100%; max-width: 620px; height: auto; }
+.numcolor-region { cursor: pointer; stroke: var(--laci); stroke-width: 4; stroke-linejoin: round; transition: opacity 0.1s; }
+.numcolor-region:hover { opacity: 0.8; }
+.numcolor-region.is-correct { cursor: default; }
+.numcolor-label { font-family: var(--font-display); font-size: 17px; font-weight: 700; fill: var(--laci); pointer-events: none; }
+
+.numcolor-legend { display: flex; flex-direction: column; gap: 10px; }
+.numcolor-swatch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--cream);
+  border: 3px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  transition: border-color 0.2s, transform 0.15s;
+}
+.numcolor-swatch:hover { border-color: var(--zone); }
+.numcolor-swatch.is-selected { border-color: var(--ink); }
+.numcolor-swatch__dot { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; }
+.numcolor-status { margin-top: 14px; font-family: var(--font-display); font-size: 0.99rem; color: var(--leaf-green-dark); }
+
+/* --------- YAZDIRMA --------- */
+@media print {
+.no-print { display: none !important; }
+  body { background: #fff; }
+  .puzzle-wrap { margin: 0; padding: 0; max-width: none; }
+  .puzzle-panel { display: none !important; }
+  body.is-printing-maze #panel-labirent { display: block !important; }
+  body.is-printing-maze #panel-labirent .puzzle-panel__actions { display: none !important; }
+  body.is-printing-maze #panel-labirent .puzzle-panel__card { box-shadow: none; }
+}
+
+.puzzle-tab { font-size: 1.16rem; min-height: 54px; }
+.puzzle-panel__title { font-weight: 700; font-size: 1.9rem; } .puzzle-panel__desc { font-size: 1.1rem; }
+.ws-cell { background: #F8E4C2; font-weight: 700; } .ws-cell.is-selecting { background: var(--sari); } .ws-cell.is-found { background: #5DB35A; }
+.wordsearch-words__title { font-weight: 700; font-size: 1.25rem; } .wordsearch-words__list li { font-weight: 700; background: var(--krem); }
+.maze-stage { touch-action: none; } .maze-stage svg { border: 5px solid var(--laci); border-radius: 14px; width: min(100%, 860px); } .maze-damla { transition: transform .18s ease-out; }
+.yon { display: grid; grid-template: repeat(2, 56px) / repeat(3, 56px); gap: 6px; justify-content: center; margin-top: 12px; } .yon button { border: 3px solid var(--laci); border-radius: 16px; background: var(--sari); font-size: 1.1rem; cursor: pointer; } .yon button:nth-child(1) { grid-area: 1 / 2; } .yon button:nth-child(2) { grid-area: 2 / 1; } .yon button:nth-child(3) { grid-area: 2 / 3; } .yon button:nth-child(4) { grid-area: 2 / 2; }
+.labirent-durum, .numcolor-status { margin-top: 12px; text-align: center; font-family: var(--font-baslik); font-weight: 700; font-size: 1.2rem; }
+.numcolor-stage { border: 5px solid var(--laci); background: #FFFDF6; } .numcolor-swatch { min-height: 56px; border-width: 3px; border-color: transparent; background: var(--krem); font-weight: 700; font-size: 1.1rem; } .numcolor-swatch__dot { width: 36px; height: 36px; border: 3px solid var(--laci); }
+@media (max-width: 720px) { .numcolor-legend { flex-flow: row wrap; } .numcolor-swatch { padding: 6px 10px; } .wordsearch-grid { grid-template-columns: repeat(10, 1fr); grid-template-rows: none; width: 100%; } .ws-cell { aspect-ratio: 1; } }

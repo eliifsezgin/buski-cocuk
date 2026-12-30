@@ -1,0 +1,24 @@
+/* Şövale: atölyenin içinde büyük bir kâğıt */
+.studyo { position: relative; isolation: isolate; padding: 26px 22px 110px; }
+.studyo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(255, 230, 211, .55), rgba(255, 238, 220, .86) 60%, #FFF1DC), url("../assets/mekan/atolye-kucuk.webp") center / cover; }
+.studyo__ic { display: grid; grid-template-columns: 132px minmax(0, 1fr) 300px; gap: 18px 26px; max-width: 1360px; margin: 0 auto; align-items: start; }
+.studyo__bas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; } .studyo__bas h1 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); } .studyo__bas p { font-size: 1.14rem; font-weight: 700; }
+.sablonlar { display: grid; gap: 10px; max-height: min(calc((100vw - 560px) * .88), 850px); overflow-y: auto; padding: 4px; scrollbar-width: thin; }
+.sablon { padding: 6px 6px 4px; border: 3px solid transparent; border-radius: 18px; background: var(--kagit); font-family: var(--font-baslik); font-weight: 700; cursor: pointer; }
+.sablon img, .sablon__svg { display: block; width: 100%; height: 78px; object-fit: contain; } .sablon__svg svg { width: 100%; height: 78px; } .sablon__svg .colorable { stroke: var(--laci); stroke-width: 4; }
+.sablon:hover { background: #FFE9A8; } .sablon[aria-pressed="true"] { border-color: var(--laci); background: var(--sari); }
+.sovale__kagit { position: relative; aspect-ratio: 1040 / 860; border: 12px solid #B8743C; border-image: linear-gradient(135deg, #D08A4B, #9A5A2C) 12; background: var(--doku), #FFFDF6; box-shadow: 0 18px 30px -16px rgba(80, 40, 10, .7); }
+.sovale__kagit canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; } #boya { cursor: crosshair; } #cizgi { pointer-events: none; mix-blend-mode: multiply; }
+.araclar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 14px; border-radius: var(--radius-lg); background: var(--doku), var(--kagit); }
+.arac { display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 4px 12px 4px 8px; border: 3px solid transparent; border-radius: 16px; background: none; font-family: var(--font-baslik); font-weight: 700; cursor: pointer; } .arac svg { width: 36px; height: 36px; } .arac:hover:not(:disabled) { background: #FFE9A8; } .arac[aria-pressed="true"] { border-color: var(--laci); background: var(--sari); } .arac:disabled { opacity: .4; }
+.boylar { display: flex; margin-right: auto; } .boy { display: grid; place-items: center; width: 46px; height: 52px; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; } .boy i { width: var(--b); height: var(--b); border-radius: 50%; background: var(--secili-renk, var(--mercan)); border: 2px solid var(--laci); } .boy[aria-pressed="true"] { background: #FFE9A8; }
+.renkler .kavanozlar { gap: 4px 6px; padding: 12px; border-radius: var(--radius-lg); background: var(--doku), var(--kagit); } .renkler .kavanoz { padding: 6px 2px; font-size: .9rem; line-height: 1.1; } .renkler .kavanoz svg { max-height: 56px; margin-bottom: 2px; }
+.ozel-renk { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 4px; font-weight: 800; } .ozel-renk input { width: 64px; height: 46px; padding: 2px; border: 3px solid var(--laci); border-radius: 14px; background: none; cursor: pointer; }
+.studyo__pofi { display: block; width: 250px; margin: 74px auto 0; }
+.studyo__son { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; } .studyo__son a { font-weight: 800; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 3px; text-decoration-color: var(--mercan); }
+@media (max-width: 1080px) {
+  .studyo { padding: 18px 12px 90px; } .studyo__ic { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .sablonlar { display: flex; max-height: none; overflow: auto hidden; } .sablon { flex: 0 0 96px; } .sablon img, .sablon__svg, .sablon__svg svg { height: 62px; }
+  .renkler { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 14px; } .renkler .kavanozlar { grid-column: 1 / -1; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); } .studyo__pofi { width: 170px; margin: 60px 0 0; } .ozel-renk { justify-content: flex-start; }
+  .studyo__son { grid-column: 1; } .sovale__kagit { border-width: 8px; } .araclar { padding: 6px; gap: 2px; } .arac { flex-direction: column; gap: 0; padding: 2px 6px; font-size: .84rem; } .arac svg { width: 30px; height: 30px; } .boy { width: 34px; }
+}

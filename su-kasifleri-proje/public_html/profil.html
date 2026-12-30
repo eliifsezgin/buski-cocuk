@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kâşif odam | Su Kâşifleri</title>
+<meta name="description" content="Kâşifini giydir, aynaya bak, hazine sandığındaki rozetlerini gör.">
+<meta name="theme-color" content="#FFF9EE">
+<script>(function(k){try{var h=localStorage.getItem('su-kasifleri-hareket'),g=sessionStorage.getItem('su-gecis');sessionStorage.removeItem('su-gecis');if(h==='az'||(h!=='tam'&&matchMedia('(prefers-reduced-motion: reduce)').matches))k.classList.add('az-hareket');else if(g)k.classList.add('giris-'+g)}catch(e){}})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/karakter.css">
+<link rel="stylesheet" href="css/sahne.css">
+<link rel="stylesheet" href="css/profil.css">
+</head>
+<body class="yer-oda" data-ses="oda">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust no-print">
+  <div class="ust__ic">
+    <a class="marka" href="index.html" aria-label="Su Kâşifleri ana sayfa"><img src="assets/karakter/damla-mutlu.webp" alt="" width="46" height="54"><span>Su Kâşifleri</span></a>
+    <nav aria-label="Ana menü"><ul class="yollar"><li><a href="kesif-koyu.html">Keşif Koyu</a></li><li><a href="oyunlar.html">Oyunlar</a></li><li><a href="boyama.php">Boyama</a></li><li><a href="hikaye-kosesi.php">Hikâyeler</a></li><li><a href="bilgi.php">Laboratuvar</a></li><li><a href="video.php">Sinema</a></li></ul></nav>
+    <button class="ust__dugme" type="button" data-ses-dugmesi data-sessiz aria-pressed="true" aria-label="Ses"><svg viewBox="0 0 28 28" fill="none" stroke="#0B1D4D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v6h5l6 5V6l-6 5Z" fill="#FFC61A"/><path class="acikken" d="M19 10.5q2.6 3.5 0 7M22 7.5q5 6.5 0 13"/><path class="kapaliyken" d="M19.5 11l5.5 6M25 11l-5.5 6"/></svg></button>
+    <button class="ust__dugme" type="button" data-hareket-dugmesi aria-pressed="true" aria-label="Hareketli çizimler"><svg viewBox="0 0 28 28" fill="none" stroke="#0B1D4D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="acikken" d="M3 10q4-5 8 0t8 0 6-1M3 18q4-5 8 0t8 0 6-1" stroke="#1FA0CC"/><path class="kapaliyken" d="M4 10h20M4 18h20"/></svg></button>
+    <a class="progress-widget" id="progress-widget" href="profil.html"></a>
+    <button class="yerler-ac" type="button" data-pano="tum-yerler" aria-label="Tüm yerler"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1D4D" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 21C6 15 5 12.500 5 9.500a7 7 0 0 1 14 0C19 12.500 18 15 12 21Z" fill="#FFF9EE"/><circle cx="12" cy="9.500" r="2.300" fill="#FF6A5E"/></svg><span>Tüm yerler</span></button>
+  </div>
+</header>
+<main id="icerik">
+<section class="sahne" data-sahne="profil-odasi" data-odak="50">
+  <div class="sahne__baslik sahne__baslik--etiket oda-baslik"><h1 id="selam">Merhaba, Kâşif!</h1><button class="btn btn--acik" type="button" data-pano="ad-pano">Adımı yaz</button></div>
+  <div class="sahne__kaydir"><div class="sahne__dunya">
+    <img class="sahne__zemin" src="assets/mekan/profil-odasi.webp" alt="Kâşif odası: ayna, yuvarlak pencere, hazine sandığı, turkuaz halı ve açık bir gardırop" width="1672" height="941" fetchpriority="high">
+    <span class="k ayna" style="--x:128;--y:192;--w:178;--h:430" aria-hidden="true"><span class="kar" id="yansima"></span></span>
+<button type="button" class="nokta " id="ayna" data-sessiz style="--x:100;--y:170;--w:230;--h:470;--ad:82%"><span class="nokta__ad">Aynaya bak</span></button>
+<button type="button" data-pano="sandik" class="nokta "  style="--x:600;--y:440;--w:280;--h:195;--ad:92%"><span class="nokta__ad">Hazine sandığı</span></button>
+<button type="button" class="nokta " id="pencere" data-sessiz style="--x:415;--y:85;--w:330;--h:350;--ad:70%"><span class="nokta__ad">Denize bak</span></button>
+<button type="button" data-pano="dolap" class="nokta "  style="--x:1090;--y:20;--w:560;--h:120;--ad:60%"><span class="nokta__ad">Gardırobu aç</span></button>
+<button type="button" class="nokta dolap-esya" data-tur="sapka" data-deger="sari" aria-label="Yağmur şapkası" aria-pressed="false" data-sessiz style="--x:1262;--y:146;--w:240;--h:190"><span class="nokta__ad" hidden>Yağmur şapkası</span></button><button type="button" class="nokta dolap-esya" data-tur="sapka" data-deger="kaptan" aria-label="Kaptan şapkası" aria-pressed="false" data-sessiz style="--x:1208;--y:334;--w:176;--h:108"><span class="nokta__ad" hidden>Kaptan şapkası</span></button><button type="button" class="nokta dolap-esya" data-tur="sapka" data-deger="bere" aria-label="Kırmızı bere" aria-pressed="false" data-sessiz style="--x:1384;--y:306;--w:142;--h:140"><span class="nokta__ad" hidden>Kırmızı bere</span></button><button type="button" class="nokta dolap-esya" data-tur="gozluk" data-deger="snorkel" aria-label="Şnorkel" aria-pressed="false" data-sessiz style="--x:1278;--y:474;--w:204;--h:144"><span class="nokta__ad" hidden>Şnorkel</span></button>
+    <span class="kar" id="kasifim" data-tikla="Bugün nereye gidiyoruz?|Bu renk bana çok yakıştı!|Şapkamı gördün mü?" style="--x:975;--y:880;--w:370"></span>
+  </div></div>
+  <div class="sahne__liste" aria-label="Bu yerdeki nesneler"></div>
+</section>
+<section class="bolum"><div class="oda-ozet">
+  <div class="kagit seviye"><p id="seviye-ad"></p><div class="yol"><span id="seviye-yol"></span></div><p id="seviye-ipucu"></p></div>
+  <div class="kagit"><h2>Son hazinelerim</h2><div class="son-rozet" id="son-rozet"></div><a class="btn" href="rozetlerim.html">Bütün rozetlerim</a></div>
+</div><p class="oda-not">Adın ve seçimlerin yalnızca bu cihazda durur, kimseyle paylaşılmaz.</p></section>
+</main>
+<dialog class="pano yerler" id="tum-yerler" aria-labelledby="yerler-baslik"><div class="pano__kagit">
+  <h2 class="pano__baslik" id="yerler-baslik">Nereye gidelim?</h2>
+  <ul class="yerler__izgara"><li><a class="yer-karti" href="index.html"><img src="assets/mekan/ana-sayfa-kucuk.webp" alt="" width="560" height="315" loading="lazy">Okyanus Yüzeyi<small>Ana sayfa</small></a></li><li><a class="yer-karti" href="kesif-koyu.html"><img src="assets/mekan/kesif-koyu-kucuk.webp" alt="" width="560" height="315" loading="lazy">Şelaleli Keşif Koyu<small>Damla ile su döngüsü</small></a></li><li><a class="yer-karti" href="oyunlar.html"><img src="assets/mekan/atolye-kucuk.webp" alt="" width="560" height="315" loading="lazy">Oyun ve Sanat Atölyesi<small>Pofi ile oyunlar</small></a></li><li><a class="yer-karti" href="hikaye-kosesi.php"><img src="assets/mekan/kutuphane-kucuk.webp" alt="" width="560" height="315" loading="lazy">Su Altı Masal Kütüphanesi<small>Mavi ile hikâyeler</small></a></li><li><a class="yer-karti" href="bilgi.php"><img src="assets/mekan/laboratuvar-kucuk.webp" alt="" width="560" height="315" loading="lazy">Doğa Laboratuvarı<small>Toska ile deneyler</small></a></li><li><a class="yer-karti" href="video.php"><img src="assets/mekan/sinema-kucuk.webp" alt="" width="560" height="315" loading="lazy">Açık Hava Sineması<small>Çıtır ile filmler</small></a></li><li><a class="yer-karti" href="index.html#derinlik"><img src="assets/mekan/derinlik-kucuk.webp" alt="" width="560" height="315" loading="lazy">Okyanus Derinlikleri<small>Bugün ne keşfedelim?</small></a></li><li><a class="yer-karti" href="profil.html"><img src="assets/mekan/profil-odasi-kucuk.webp" alt="" width="560" height="315" loading="lazy">Kâşif Profil Odası<small>Kâşifini giydir</small></a></li></ul>
+  <ul class="yerler__diger"><li><a href="boyama.php">Boyama şövalesi</a></li><li><a href="bulmaca.php">Bulmacalar</a></li><li><a href="galeri.php">Resim galerisi</a></li><li><a href="hesaplayici.html">Su tasarrufu testi</a></li><li><a href="rozetlerim.html">Hazine sandığım</a></li><li><a href="etkinlikler.php">Etkinlikler</a></li><li><a href="ebeveyn.html">Ebeveyn ve öğretmen</a></li><li><a href="iletisim.html">İletişim</a></li></ul>
+</div></dialog>
+<dialog class="pano " id="dolap" aria-labelledby="dolap-b"><div class="pano__kagit"><h2 class="pano__baslik" id="dolap-b">Gardırop</h2><div class="dolap"><div class="dolap__ayna"><span class="kar" id="prova"></span></div><div><div class="dolap__sekme" role="tablist" aria-label="Gardırop bölümleri"><button type="button" role="tab" id="s-color" aria-controls="dolap-raf" aria-selected="true" data-sekme="color">Renk</button><button type="button" role="tab" id="s-sapka" aria-controls="dolap-raf" aria-selected="false" data-sekme="sapka">Şapka</button><button type="button" role="tab" id="s-gozluk" aria-controls="dolap-raf" aria-selected="false" data-sekme="gozluk">Gözlük</button><button type="button" role="tab" id="s-ayak" aria-controls="dolap-raf" aria-selected="false" data-sekme="ayak">Çizme</button><button type="button" role="tab" id="s-aksesuar" aria-controls="dolap-raf" aria-selected="false" data-sekme="aksesuar">Aksesuar</button></div><div class="dolap__raf" id="dolap-raf" role="tabpanel" aria-labelledby="s-color"></div><div class="dolap__alt"><button class="btn btn--acik" type="button" id="surpriz">Şaşırt beni</button><button class="btn" type="button" data-kapat>Tamam, böyle gidiyorum</button></div></div></div></div></dialog><dialog class="pano pano--dar" id="ad-pano" aria-labelledby="ad-pano-b"><div class="pano__kagit"><h2 class="pano__baslik" id="ad-pano-b">Kâşif adın ne olsun?</h2><p class="pano__alt">Gerçek adın yerine bir takma ad seçebilirsin.</p><form id="ad-form"><input type="text" id="profile-name" maxlength="14" autocomplete="off" placeholder="Örneğin Deniz Yıldızı" aria-label="Kâşif adı"><div class="ad-oneri"><button type="button" data-ad="Minik Dalga">Minik Dalga</button><button type="button" data-ad="Yosun">Yosun</button><button type="button" data-ad="Kum Tanesi">Kum Tanesi</button><button type="button" data-ad="Mercan">Mercan</button><button type="button" data-ad="Kaptan">Kaptan</button></div><button class="btn btn--buyuk" type="submit" id="profile-save">Adım bu olsun</button></form></div></dialog><dialog class="pano " id="sandik" aria-labelledby="sandik-b"><div class="pano__kagit"><h2 class="pano__baslik" id="sandik-b">Hazine sandığı</h2><p class="pano__alt" id="sandik-yazi"></p><div class="sandik" id="sandik-ic"></div><a class="btn" href="rozetlerim.html">Rozetlerin hepsini gör</a></div></dialog>
+<footer class="alt no-print">
+  <svg class="dalga-kenar"  viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="bottom:auto;top:1px;translate:0 -100%;color:var(--laci-koyu)"><path fill="currentColor" d="M0 46V24C90 6 190 4 300 18S520 42 660 26 900 2 1040 14 1290 40 1440 18V46Z"/></svg>
+  <div class="alt__ic">
+    <div class="alt__marka"><img src="assets/karakter/damla-comel.webp" alt="" width="86" height="90" loading="lazy"><p>Çocuklar için eğlenerek öğrenmeyi hedefleyen su ve doğa bilinci platformu.</p></div>
+    <div><h2>Oyna ve boya</h2><ul><li><a href="oyunlar.html">Oyunlar</a></li><li><a href="boyama.php">Boyama</a></li><li><a href="bulmaca.php">Bulmacalar</a></li><li><a href="galeri.php">Resim galerisi</a></li></ul></div>
+    <div><h2>Oku, izle, öğren</h2><ul><li><a href="kesif-koyu.html">Keşif Koyu</a></li><li><a href="hikaye-kosesi.php">Hikâyeler</a></li><li><a href="video.php">Sinema</a></li><li><a href="bilgi.php">Laboratuvar</a></li><li><a href="hesaplayici.html">Su tasarrufu testi</a></li></ul></div>
+    <div><h2>Büyükler ve kâşifler</h2><ul><li><a href="ebeveyn.html">Ebeveyn ve öğretmen</a></li><li><a href="etkinlikler.php">Etkinlikler</a></li><li><a href="iletisim.html">İletişim</a></li><li><a href="profil.html">Kâşif odam</a></li><li><a href="rozetlerim.html">Hazine sandığım</a></li></ul></div>
+  </div>
+  <p class="alt__son">© 2026 Su Kâşifleri. Tüm hakları saklıdır.</p>
+</footer>
+<script src="js/progress.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animasyon.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/karakter.js"></script>
+<script src="js/sahne.js"></script>
+<script src="js/kasif.js"></script>
+<script src="js/profil.js"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){SuKasifleriProgress.trackPageVisit('profil')});</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* 03 Oyun ve Sanat Atölyesi: mercan ve gün ışığı */
+.atolye-baslik { left: 50%; translate: -50% 0; top: 3%; text-align: center; }
+.pano--orta { width: min(860px, calc(100vw - 28px)); }
+.yer-atolye main { background: linear-gradient(#FFE6D3, #FFF1DC); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) { .atolye-baslik { translate: none; text-align: left; } }
+
+.oyun-raf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 34px; }
+.oyun-karti { display: block; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; border-radius: 30px; }
+.oyun-karti__resim { position: relative; display: block; margin-bottom: 12px; }
+.oyun-karti .kesit { aspect-ratio: 4 / 3; border: 4px solid var(--laci); transition: scale .25s; }
+.oyun-karti:nth-child(3n+2) .kesit { border-radius: 30px 48px 26px 40px / 44px 28px 46px 30px; }
+.oyun-karti img { position: absolute; right: 2%; bottom: -5%; width: 56%; height: 88%; object-fit: contain; object-position: 50% 100%; transition: translate .3s cubic-bezier(.3, 1.6, .5, 1), rotate .3s; filter: drop-shadow(0 0 1px #FFF9EE) drop-shadow(0 0 3px #FFF9EE); }
+.oyun-karti:hover img, .oyun-karti:focus-visible img { translate: 0 -10px; rotate: -4deg; }
+.oyun-karti b { display: block; font-family: var(--font-baslik); font-size: 1.5rem; line-height: 1.15; }
+.oyun-karti__rekor { font-weight: 700; color: var(--coral-dark); }
+.oyun-raf--pano { gap: 24px; } .oyun-raf--pano b { font-size: 1.15rem; }
+@media (max-width: 860px) { .oyun-raf { grid-template-columns: 1fr 1fr; gap: 28px 16px; } .oyun-karti b { font-size: 1.16rem; } }
+
+.boya-cagri { background: var(--doku), #FFC98A; }
+.boya-cagri__ic { display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; align-items: center; } .boya-cagri__ic img { width: 100%; max-height: 420px; object-fit: contain; }
+@media (max-width: 760px) { .boya-cagri__ic { grid-template-columns: 1fr; gap: 10px; } .boya-cagri__ic img { max-height: 250px; } }
+
+/* Renk kavanozları */
+.kavanozlar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kavanoz { padding: 10px 6px; border: 0; border-radius: 22px; background: none; font-family: var(--font-baslik); font-weight: 600; cursor: pointer; }
+.kavanoz svg { width: 100%; max-height: 92px; margin-bottom: 6px; transition: translate .2s; } .kavanoz:hover svg { translate: 0 -5px; }
+.kavanoz.secili { background: color-mix(in srgb, var(--c) 28%, var(--kagit)); }
+.renk-soz { margin: 18px 0; font-family: var(--font-baslik); font-weight: 700; font-size: 1.3rem; }
+.rehber { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; } .rehber li { display: flex; align-items: center; gap: 18px; } .rehber img { width: 84px; height: 76px; object-fit: contain; } .rehber p { flex: 1; } .rehber b { display: block; font-family: var(--font-baslik); font-size: 1.22rem; }
+
+/* ---------- Oyun penceresi ---------- */
+.oyun-pano { width: min(1080px, calc(100vw - 20px)); }
+.oyun-pano .pano__kagit { padding-bottom: 26px; }
+.oyun { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 26px; align-items: end; }
+.oyun .pano__alt { margin-bottom: 14px; }
+.oyun__pofi { width: 270px; margin-top: 90px; }
+.oyun__alt { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 60px; margin-top: 16px; }
+.game-card__score { font-family: var(--font-baslik); font-weight: 700; font-size: 1.6rem; }
+.catch-stage, .bubble-stage, .tap-stage, .puzzle-stage, .sort-stage { position: relative; min-height: 380px; border: 4px solid var(--laci); border-radius: var(--radius-lg); overflow: hidden; }
+.catch-stage, .bubble-stage { height: min(48vh, 440px); touch-action: manipulation; }
+.catch-stage { background: url("../assets/mekan/kesif-koyu.webp") 46% 20% / 175% auto; }
+.bubble-stage { background: url("../assets/mekan/derinlik.webp") 50% 60% / cover; }
+.catch-stage__msg, .bubble-stage__msg { position: absolute; inset: auto 8% 50%; translate: 0 50%; padding: 18px 24px; border-radius: var(--radius-md); background: var(--kagit); font-family: var(--font-baslik); font-weight: 600; font-size: 1.25rem; line-height: 1.35; text-align: center; }
+@media (max-width: 760px) {
+  .oyun { grid-template-columns: 1fr; gap: 0; } .oyun__pofi { width: 150px; margin: 6px auto 0; order: 2; }
+  .catch-stage, .bubble-stage, .tap-stage, .puzzle-stage, .sort-stage { min-height: 320px; } .oyun-pano .pano__kagit { padding: 20px 14px 16px; }
+}
+
+/* 1 Damlayı yakala */
+.catch-drop { position: absolute; top: 0; width: 66px; height: 74px; padding: 6px; border: 0; background: none; cursor: pointer; user-select: none; animation: fall linear forwards; }
+.catch-drop svg { width: 100%; height: 100%; }
+@keyframes fall { from { transform: translateY(-80px); } to { transform: translateY(460px); } }
+/* 2 Musluk */
+.tap-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; background: linear-gradient(#DDF0E8 74%, #B8DCE4 74%); }
+.tap-faucet { width: min(250px, 60%); padding: 0; border: 0; background: none; cursor: pointer; border-radius: 30px; transition: scale .1s; } .tap-faucet svg { width: 100%; max-height: 280px; overflow: visible; } .tap-faucet:active { scale: .95; }
+.tap-faucet__kol { transform-box: view-box; transform-origin: 59px 25px; transition: rotate .3s cubic-bezier(.3, 1.5, .6, 1); } .tap-faucet.is-kapali .tap-faucet__kol { rotate: 90deg; }
+.tap-faucet__drops { transform-box: fill-box; transform-origin: 50% 0; } html:not(.az-hareket) .tap-faucet__drops { animation: akar .4s ease-in-out infinite alternate; } @keyframes akar { from { scale: .92 .97; } to { scale: 1.06 1.03; } }
+.tap-stage__hint { font-family: var(--font-baslik); font-weight: 600; font-size: 1.15rem; text-align: center; }
+/* 3 Bulmaca */
+.puzzle-stage { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 22px; background: linear-gradient(#CFEDEF, #E4F2D3); }
+.puzzle-row, .puzzle-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.puzzle-slot { display: grid; place-items: center; min-height: 118px; padding: 6px; border: 4px dashed #5F86A8; border-radius: var(--radius-md); background: rgba(255, 249, 238, .6); font-family: var(--font-baslik); font-weight: 700; font-size: 1.6rem; }
+.puzzle-slot.is-filled { border: 4px solid var(--laci); background: var(--kagit); font-size: 1.05rem; cursor: pointer; }
+.puzzle-tile { display: grid; place-items: center; gap: 4px; min-height: 118px; padding: 8px 4px; border: 4px solid var(--laci); border-radius: var(--radius-md); background: var(--sari); font-family: var(--font-baslik); font-weight: 700; font-size: 1.05rem; cursor: grab; }
+.puzzle-stage :is(.puzzle-tile, .puzzle-slot) svg { width: 62px; margin: 0 auto 4px; } .puzzle-tile.is-used { opacity: .18; pointer-events: none; }
+.puzzle-stage__result { min-height: 1.6em; font-family: var(--font-baslik); font-weight: 700; font-size: 1.15rem; text-align: center; }
+@media (max-width: 600px) { .puzzle-row, .puzzle-tiles { grid-template-columns: 1fr 1fr; gap: 10px; } .puzzle-slot, .puzzle-tile { min-height: 86px; } .puzzle-stage { padding: 12px; } .puzzle-stage :is(.puzzle-tile, .puzzle-slot) svg { width: 42px; } }
+/* 4 Baloncuk */
+.bubble { position: absolute; bottom: -80px; padding: 0; border: 3px solid rgba(255, 255, 255, .95); border-radius: 50%; background: radial-gradient(circle at 30% 26%, #fff 0 9%, transparent 11%), radial-gradient(circle at 70% 76%, rgba(255, 255, 255, .9) 0 5%, transparent 7%), radial-gradient(circle, rgba(200, 245, 255, .35) 30%, rgba(120, 215, 240, .75) 70%, rgba(255, 190, 220, .8)); cursor: pointer; animation: bubble-float-up linear forwards; }
+.bubble::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
+@keyframes bubble-float-up { to { transform: translateY(-560px); } }
+/* 5 Kutular */
+.sort-stage { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 22px; background: linear-gradient(#FFE3C4 66%, #D99B63 66%); }
+.sort-stage__item { display: grid; place-items: center; gap: 10px; flex: 1; width: min(100%, 420px); margin: 0 auto; padding: 16px 22px; border-radius: var(--radius-md); background: var(--kagit); text-align: center; }
+.sort-stage__icon svg, .sort-stage__icon img { width: 130px; height: 120px; object-fit: contain; } .sort-stage__text { font-family: var(--font-baslik); font-weight: 700; font-size: 1.28rem; line-height: 1.25; }
+.sort-stage__bins { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.sort-bin { min-height: 84px; border: 4px solid var(--laci); border-radius: 12px 14px 34px 32px / 12px 12px 26px 28px; background: #8CCB73; font-family: var(--font-baslik); font-weight: 700; font-size: 1.35rem; cursor: pointer; } .sort-bin--bad { background: var(--mercan); } .sort-bin:hover { filter: brightness(1.06); }
+/* 6 Hafıza */
+.memory-stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 620px; margin: 0 auto; }
+.memory-card { position: relative; aspect-ratio: 1 / .92; padding: 0; border: 0; background: none; perspective: 700px; cursor: pointer; border-radius: 20px; }
+.memory-card__ic { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.4, 0, .2, 1); } .memory-card.is-flipped .memory-card__ic, .memory-card.is-matched .memory-card__ic { transform: rotateY(180deg); }
+.memory-card__yuz { position: absolute; inset: 0; display: grid; place-items: center; border: 4px solid var(--laci); border-radius: var(--radius-md); backface-visibility: hidden; } .memory-card__on { background: radial-gradient(circle at 50% 56%, #8FDDF0 0 16%, transparent 17%), radial-gradient(circle, rgba(255, 255, 255, .35) 0 3px, transparent 4px) 0 0 / 22px 22px, var(--turkuaz); } .memory-card__arka { background: var(--krem); transform: rotateY(180deg); } .memory-card__arka img { width: 84%; height: 84%; object-fit: contain; }
+.memory-card.is-matched .memory-card__arka { background: #CDEBB4; }
+@media (max-width: 760px) { .oyun__pofi { width: 118px; margin: 4px 0 0; } .oyun__pofi .kar__balon { left: calc(100% + 8px); bottom: 34%; max-width: 52vw; translate: 50% 0; padding: 8px 16px; } .oyun__pofi .kar__balon::after { display: none; } }

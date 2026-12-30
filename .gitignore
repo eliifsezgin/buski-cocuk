@@ -1,0 +1,19 @@
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Yedekler ve sistem dosyalari
+*.zip
+*.tar
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+.claude/
+
+# Yonetici hesabi iceren veritabani dokumu
+su_kasifleri.sql
+
+# Buyuk video
+su-kasifleri-tanitim.mp4
